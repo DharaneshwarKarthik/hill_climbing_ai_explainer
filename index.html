@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mountain Climb AI: What Happens Next? (Cause & Effect)</title>
+  <meta name="description" content="An interactive AI Explainer showing what is happening inside the algorithm's mind and what happens if we change parameters." />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brandDark: '#070a13',
+            brandBlue: '#00d2ff',
+            brandOrange: '#ff6b00',
+            brandGreen: '#10b981'
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #060911;
+      color: #f1f5f9;
+      overflow-x: hidden;
+    }
+    .font-mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .glass-card {
+      background: rgba(13, 19, 35, 0.75);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: all 0.2s ease;
+    }
+    .glass-card:hover {
+      border-color: rgba(255, 255, 255, 0.16);
+    }
+    input[type="range"] {
+      -webkit-appearance: none;
+      background: #1e293b;
+      height: 6px;
+      border-radius: 9999px;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #ff6b00;
+      cursor: pointer;
+      box-shadow: 0 0 10px rgba(255, 107, 0, 0.8);
+      transition: transform 0.15s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.25);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between p-4 md:p-6 max-w-6xl mx-auto selection:bg-sky-500 selection:text-white">
+
+  <!-- TOP HEADER -->
+  <header class="flex items-center justify-between pb-4 border-b border-white/10">
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-sky-500 via-indigo-500 to-amber-500 flex items-center justify-center text-xl shadow-lg shadow-sky-500/20">
+        🏔️
+      </div>
+      <div>
+        <h1 class="text-xl md:text-2xl font-extrabold tracking-tight bg-gradient-to-r from-white via-slate-100 to-slate-400 bg-clip-text text-transparent">
+          Mountain Climb AI
+        </h1>
+        <p class="text-xs text-slate-400">
+          Interactive Cause & Effect: What is happening inside the algorithm's mind?
+        </p>
+      </div>
+    </div>
+
+    <!-- Header Links -->
+    <div class="flex items-center gap-2">
+      <a href="report.html" class="px-3 py-1.5 rounded-lg bg-sky-600/20 hover:bg-sky-600/30 text-xs font-semibold text-sky-300 border border-sky-500/30 flex items-center gap-1.5 transition-colors cursor-pointer">
+        <span>📄</span> Report
+      </a>
+      <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-xs text-slate-300 border border-white/10 flex items-center gap-1.5 transition-colors cursor-pointer">
+        <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+        GitHub
+      </a>
+    </div>
+  </header>
+
+  <!-- MAIN INTERACTIVE ARENA -->
+  <main class="my-5 space-y-4">
+
+    <!-- THE MOUNTAIN CANVAS & CONTROLS -->
+    <div class="glass-card rounded-2xl overflow-hidden border border-white/10 shadow-2xl relative">
+
+      <!-- Interactive "What-If?" Scenario Chips (Top of Canvas) -->
+      <div class="p-3 bg-slate-900/90 border-b border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="flex items-center gap-1.5 text-slate-400 font-semibold text-[11px]">
+          <span>⚡ What-If Experiments:</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button id="whatIfFreeze" class="px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-sky-300 font-mono text-[11px] border border-sky-500/30 cursor-pointer">
+            ❄️ What if T = 0° (Freeze)?
+          </button>
+          <button id="whatIfSuperheat" class="px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-amber-300 font-mono text-[11px] border border-amber-500/30 cursor-pointer">
+            🔥 What if T = 95° (Superheat)?
+          </button>
+          <button id="whatIfDoubleTrap" class="px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-purple-300 font-mono text-[11px] border border-purple-500/30 cursor-pointer">
+            ⛰️ What if 2 False Peaks?
+          </button>
+          <button id="whatIfDeepChasm" class="px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-rose-300 font-mono text-[11px] border border-rose-500/30 cursor-pointer">
+            🕳️ What if Deep Canyon?
+          </button>
+        </div>
+      </div>
+
+      <!-- Mountain Canvas -->
+      <canvas id="mountainCanvas" width="960" height="400" class="w-full h-auto block cursor-crosshair bg-slate-950"></canvas>
+
+      <!-- TIMELINE SCRUBBER & PLAYBACK BAR -->
+      <div class="p-3 bg-slate-900/95 border-t border-white/10 flex flex-wrap items-center justify-between gap-3 text-xs">
+        <!-- Play / Pause / Reset -->
+        <div class="flex items-center gap-2">
+          <button id="btnPlayPause" class="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold flex items-center gap-1 cursor-pointer transition-colors">
+            <span>▶</span> Play
+          </button>
+          <button id="btnStep" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-white/10 cursor-pointer transition-colors" title="Advance 1 step">
+            Step ❯
+          </button>
+          <button id="btnReset" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-white/10 cursor-pointer transition-colors">
+            ↺ Reset
+          </button>
+        </div>
+
+        <!-- Interactive Timeline Scrubber ("Time Machine") -->
+        <div class="flex-1 min-w-[220px] max-w-md flex items-center gap-2.5 px-3 py-1 rounded-lg bg-slate-950/80 border border-white/5">
+          <span class="text-[10px] text-slate-400 font-mono uppercase shrink-0">Time Scrubber:</span>
+          <input type="range" id="timelineScrubber" min="0" max="0" value="0" class="w-full cursor-pointer" />
+          <span id="stepCounter" class="text-sky-400 font-mono text-[11px] shrink-0 font-bold">Step 0</span>
+        </div>
+
+        <!-- Temperature Slider -->
+        <div class="flex items-center gap-2 bg-slate-950/80 px-3 py-1 rounded-lg border border-white/5 shrink-0">
+          <span class="text-[10px] text-slate-400 font-mono uppercase">Heat:</span>
+          <input type="range" id="tempSlider" min="0" max="100" value="75" class="w-20 cursor-pointer" />
+          <span id="tempValue" class="text-amber-400 font-mono text-[11px] font-bold w-12 text-right">75° 🔥</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- "WHAT IS HAPPENING NOW?" (AI MIND X-RAY PANEL) -->
+    <div class="glass-card p-4 rounded-2xl grid grid-cols-1 md:grid-cols-3 gap-4 border border-white/10">
+
+      <!-- Column 1: What the AI Sees (Sensors) -->
+      <div class="p-3.5 rounded-xl bg-slate-900/60 border border-slate-800/80 space-y-2">
+        <div class="flex items-center justify-between text-xs">
+          <span class="text-slate-400 font-mono uppercase text-[10px] tracking-wider font-semibold">1. Sensor Vision</span>
+          <span class="text-sky-400 text-[10px] font-mono">Real-time Radar</span>
+        </div>
+        <div class="space-y-1.5 font-mono text-xs">
+          <div class="flex justify-between items-center bg-slate-950/70 p-1.5 rounded">
+            <span class="text-slate-400 text-[11px]">Current Altitude:</span>
+            <span id="hudAltitude" class="text-sky-300 font-bold">100.0m</span>
+          </div>
+          <div class="flex justify-between items-center bg-slate-950/70 p-1.5 rounded">
+            <span class="text-slate-400 text-[11px]">Left Slope (ΔE):</span>
+            <span id="hudSlopeLeft" class="text-slate-300 font-bold">0.0m</span>
+          </div>
+          <div class="flex justify-between items-center bg-slate-950/70 p-1.5 rounded">
+            <span class="text-slate-400 text-[11px]">Right Slope (ΔE):</span>
+            <span id="hudSlopeRight" class="text-emerald-400 font-bold">+12.4m 🟢</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Column 2: The Decision & Cause (Why it acts this way) -->
+      <div class="p-3.5 rounded-xl bg-slate-900/60 border border-slate-800/80 space-y-2">
+        <div class="flex items-center justify-between text-xs">
+          <span class="text-slate-400 font-mono uppercase text-[10px] tracking-wider font-semibold">2. The AI's Choice</span>
+          <span id="hudVerdictBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-500/20 text-sky-400 border border-sky-500/30">
+            Ascending
+          </span>
+        </div>
+        <div id="hudVerdictTitle" class="text-xs font-bold text-white">
+          Ascending slope toward the False Summit
+        </div>
+        <p id="hudCauseExplanation" class="text-[11px] text-slate-400 leading-snug">
+          Right side is higher than current altitude. The algorithm drives forward.
+        </p>
+      </div>
+
+      <!-- Column 3: The Forecast (What happens if...) -->
+      <div class="p-3.5 rounded-xl bg-slate-900/60 border border-slate-800/80 space-y-2">
+        <div class="flex items-center justify-between text-xs">
+          <span class="text-slate-400 font-mono uppercase text-[10px] tracking-wider font-semibold">3. What Happens Next?</span>
+          <span class="text-amber-400 text-[10px] font-mono">Prediction</span>
+        </div>
+        <div class="text-xs font-bold text-amber-300">
+          🔮 Next Step Forecast
+        </div>
+        <p id="hudForecast" class="text-[11px] text-slate-300 leading-snug">
+          Approaching the False Summit. If temperature is cold, it will get trapped. If hot, it will plunge into the valley!
+        </p>
+      </div>
+
+    </div>
+
+    <!-- THE 3 MAIN ALGORITHM ACTION CARDS -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+
+      <!-- Button 1: Hill Climbing -->
+      <button id="btnRunHC" class="glass-card p-4 rounded-xl text-left hover:border-sky-500/50 hover:bg-sky-500/5 group cursor-pointer transition-all">
+        <div class="flex items-center justify-between mb-1.5">
+          <span class="w-7 h-7 rounded-lg bg-sky-500/20 text-sky-400 flex items-center justify-center text-xs font-bold border border-sky-500/30">
+            🔵
+          </span>
+          <span class="text-[10px] font-mono uppercase tracking-wider text-slate-500 group-hover:text-sky-400 font-semibold">
+            Greedy
+          </span>
+        </div>
+        <h3 class="text-sm font-bold text-white group-hover:text-sky-300 transition-colors">
+          1. Try Hill Climbing
+        </h3>
+        <p class="text-xs text-slate-400 mt-1 leading-snug">
+          Only takes uphill moves. <b>Watch it get paralyzed at the False Summit!</b>
+        </p>
+      </button>
+
+      <!-- Button 2: Simulated Annealing -->
+      <button id="btnRunSA" class="glass-card p-4 rounded-xl text-left hover:border-amber-500/50 hover:bg-amber-500/5 group cursor-pointer transition-all">
+        <div class="flex items-center justify-between mb-1.5">
+          <span class="w-7 h-7 rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center text-xs font-bold border border-amber-500/30">
+            🔥
+          </span>
+          <span class="text-[10px] font-mono uppercase tracking-wider text-slate-500 group-hover:text-amber-400 font-semibold">
+            Thermal
+          </span>
+        </div>
+        <h3 class="text-sm font-bold text-white group-hover:text-amber-300 transition-colors">
+          2. Try Simulated Annealing
+        </h3>
+        <p class="text-xs text-slate-400 mt-1 leading-snug">
+          Thermal heat allows it to <b>plunge downhill through the valley</b> to reach Everest!
+        </p>
+      </button>
+
+      <!-- Button 3: Race Both -->
+      <button id="btnRunRace" class="glass-card p-4 rounded-xl text-left hover:border-purple-500/50 hover:bg-purple-500/5 group cursor-pointer transition-all">
+        <div class="flex items-center justify-between mb-1.5">
+          <span class="w-7 h-7 rounded-lg bg-purple-500/20 text-purple-400 flex items-center justify-center text-xs font-bold border border-purple-500/30">
+            ⚔️
+          </span>
+          <span class="text-[10px] font-mono uppercase tracking-wider text-slate-500 group-hover:text-purple-400 font-semibold">
+            Head-to-Head
+          </span>
+        </div>
+        <h3 class="text-sm font-bold text-white group-hover:text-purple-300 transition-colors">
+          3. Race Both Together
+        </h3>
+        <p class="text-xs text-slate-400 mt-1 leading-snug">
+          Releases both rovers together. Blue stops on the small hill while Orange conquers Everest!
+        </p>
+      </button>
+
+    </div>
+
+  </main>
+
+  <!-- MINIMAL FOOTER -->
+  <footer class="pt-4 border-t border-white/5 text-center text-xs text-slate-500 flex flex-wrap items-center justify-between gap-2">
+    <span>Interactive AI Explainer • Hill Climbing vs Simulated Annealing</span>
+    <span>Click anywhere on the mountain slope to drop the rover</span>
+  </footer>
+
+  <!-- MAIN SCRIPT -->
+  <script type="module">
+    import { MountainExplainerEngine } from './js/minimalMountain.js';
+
+    function initApp() {
+      const canvas = document.getElementById('mountainCanvas');
+      const btnPlayPause = document.getElementById('btnPlayPause');
+      const btnStep = document.getElementById('btnStep');
+      const btnReset = document.getElementById('btnReset');
+      const timelineScrubber = document.getElementById('timelineScrubber');
+      const stepCounter = document.getElementById('stepCounter');
+      const tempSlider = document.getElementById('tempSlider');
+      const tempValue = document.getElementById('tempValue');
+
+      // HUD elements
+      const hudAltitude = document.getElementById('hudAltitude');
+      const hudSlopeLeft = document.getElementById('hudSlopeLeft');
+      const hudSlopeRight = document.getElementById('hudSlopeRight');
+      const hudVerdictBadge = document.getElementById('hudVerdictBadge');
+      const hudVerdictTitle = document.getElementById('hudVerdictTitle');
+      const hudCauseExplanation = document.getElementById('hudCauseExplanation');
+      const hudForecast = document.getElementById('hudForecast');
+
+      function updatePlayButtonUI(isRunning) {
+        if (!btnPlayPause) return;
+        btnPlayPause.innerHTML = isRunning ? '<span>⏸</span> Pause' : '<span>▶</span> Play';
+        btnPlayPause.className = isRunning
+          ? 'px-3.5 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-500 text-white font-semibold flex items-center gap-1 cursor-pointer transition-colors'
+          : 'px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold flex items-center gap-1 cursor-pointer transition-colors';
+      }
+
+      function updateTempUI(val) {
+        if (tempSlider) tempSlider.value = Math.round(val);
+        const label = val > 65 ? '🔥 Hot' : (val > 25 ? '⛅ Warm' : '❄️ Cold');
+        if (tempValue) tempValue.textContent = `${val.toFixed(0)}° ${label}`;
+      }
+
+      // Initialize Engine
+      const engine = new MountainExplainerEngine(canvas, {
+        onRunningChange: (isRunning) => {
+          updatePlayButtonUI(isRunning);
+        },
+
+        onTelemetryUpdate: (telemetry) => {
+          if (hudAltitude) hudAltitude.textContent = `${telemetry.curAltitude.toFixed(1)}m`;
+          if (hudSlopeLeft) {
+            hudSlopeLeft.textContent = `${telemetry.leftDelta >= 0 ? '+' : ''}${telemetry.leftDelta.toFixed(1)}m ${telemetry.leftDelta > 0 ? '🟢' : '🔴'}`;
+          }
+          if (hudSlopeRight) {
+            hudSlopeRight.textContent = `${telemetry.rightDelta >= 0 ? '+' : ''}${telemetry.rightDelta.toFixed(1)}m ${telemetry.rightDelta > 0 ? '🟢' : '🔴'}`;
+          }
+          if (hudVerdictTitle) hudVerdictTitle.textContent = telemetry.verdictText || 'Exploring...';
+          if (hudCauseExplanation) hudCauseExplanation.textContent = telemetry.causeExplanation || '';
+          if (hudForecast) hudForecast.textContent = telemetry.forecastText || '';
+
+          if (telemetry.temperature !== undefined) {
+            updateTempUI(telemetry.temperature);
+          }
+
+          if (hudVerdictBadge) {
+            if (telemetry.decision === 'stuck' || telemetry.decision === 'frozen') {
+              hudVerdictBadge.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-500/20 text-rose-400 border border-rose-500/30';
+              hudVerdictBadge.textContent = telemetry.decision === 'frozen' ? 'Frozen (Cold)' : 'Trapped in Local Optima';
+            } else if (telemetry.decision === 'leaping') {
+              hudVerdictBadge.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-400 border border-amber-500/30';
+              hudVerdictBadge.textContent = 'Downhill Leap';
+            } else if (telemetry.decision === 'victory') {
+              hudVerdictBadge.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30';
+              hudVerdictBadge.textContent = 'Global Summit!';
+            } else if (telemetry.decision === 'ready') {
+              hudVerdictBadge.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-500/20 text-slate-300 border border-slate-500/30';
+              hudVerdictBadge.textContent = 'Ready';
+            } else {
+              hudVerdictBadge.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-500/20 text-sky-400 border border-sky-500/30';
+              hudVerdictBadge.textContent = 'Ascending';
+            }
+          }
+        },
+
+        onTimelineUpdate: (curStep, historyLength) => {
+          if (timelineScrubber) {
+            timelineScrubber.max = Math.max(0, (historyLength || 1) - 1);
+            timelineScrubber.value = curStep;
+          }
+          if (stepCounter) {
+            stepCounter.textContent = `Step ${curStep}`;
+          }
+        }
+      });
+
+      // Playback Controls
+      btnPlayPause?.addEventListener('click', () => {
+        engine.setRunning(!engine.running);
+      });
+
+      btnStep?.addEventListener('click', () => {
+        engine.setRunning(false);
+        engine.step();
+      });
+
+      btnReset?.addEventListener('click', () => {
+        engine.setTerrain('classic');
+      });
+
+      // Timeline Scrubber
+      timelineScrubber?.addEventListener('input', (e) => {
+        const step = parseInt(e.target.value, 10);
+        engine.scrubToStep(step);
+      });
+
+      // Temperature Slider
+      tempSlider?.addEventListener('input', (e) => {
+        const val = parseFloat(e.target.value);
+        engine.setTemperature(val);
+      });
+
+      // Action Buttons
+      document.getElementById('btnRunHC')?.addEventListener('click', () => {
+        engine.startSimulation('hc');
+      });
+
+      document.getElementById('btnRunSA')?.addEventListener('click', () => {
+        engine.startSimulation('sa');
+      });
+
+      document.getElementById('btnRunRace')?.addEventListener('click', () => {
+        engine.startSimulation('race');
+      });
+
+      // What-If Experiment Buttons
+      document.getElementById('whatIfFreeze')?.addEventListener('click', () => {
+        engine.setTemperature(0);
+        engine.startSimulation('sa');
+      });
+
+      document.getElementById('whatIfSuperheat')?.addEventListener('click', () => {
+        engine.setTemperature(95);
+        engine.startSimulation('sa');
+      });
+
+      document.getElementById('whatIfDoubleTrap')?.addEventListener('click', () => {
+        engine.setTerrain(engine.terrainType === 'double' ? 'classic' : 'double');
+        engine.setTemperature(85);
+        engine.startSimulation('sa');
+      });
+
+      document.getElementById('whatIfDeepChasm')?.addEventListener('click', () => {
+        engine.setTerrain(engine.terrainType === 'chasm' ? 'classic' : 'chasm');
+        engine.setTemperature(85);
+        engine.startSimulation('sa');
+      });
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
+  </script>
+
+</body>
+</html>
